@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-air-cargo
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.aircargooperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-air-cargo")
+  (:iri-base "https://itonami.cloud/ns/air-cargo-operations#")
+
+  (class :air-cargo-operations/CargoBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-operations/DomainGovernedArtifact])
+    (:primary-key :air-cargo-operations/bookingId)
+    (:required [:air-cargo-operations/bookingId :air-cargo-operations/shipperName :air-cargo-operations/consigneeName :air-cargo-operations/originAirportCode :air-cargo-operations/destinationAirportCode :air-cargo-operations/grossWeightKg :air-cargo-operations/pieceCount])
+    (:invariant "A CargoBooking must be confirmed (isConfirmed=true) before an AirWaybill can be issued against it.")
+    (:meaning "governs the state transitions of a CargoBooking from creation through confirmation"))
+
+  (class :air-cargo-operations/AirWaybill
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-operations/DomainGovernedArtifact])
+    (:primary-key :air-cargo-operations/awbNumber)
+    (:required [:air-cargo-operations/awbNumber :air-cargo-operations/carrierCode :air-cargo-operations/issueTimestamp :air-cargo-operations/totalChargesYen :air-cargo-operations/isMaster :air-cargo-operations/routingStatus :air-cargo-operations/bookingId])
+    (:invariant "Every AirWaybill must reference a CargoBooking with isConfirmed=true and its awbNumber must match the pattern ^[0-9]{3}-[0-9]{8}$.")
+    (:meaning "enforces that only confirmed bookings may receive an AWB and that AWB numbers follow IATA format"))
+
+  (class :air-cargo-operations/UldAllocation
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-operations/DomainGovernedArtifact])
+    (:primary-key :air-cargo-operations/allocationId)
+    (:required [:air-cargo-operations/allocationId :air-cargo-operations/uldNumber :air-cargo-operations/uldType :air-cargo-operations/flightNumber :air-cargo-operations/maxPayloadKg :air-cargo-operations/loadedWeightKg :air-cargo-operations/allocationTimestamp :air-cargo-operations/awbNumber])
+    (:invariant "For every UldAllocation, loadedWeightKg must be less than or equal to maxPayloadKg.")
+    (:meaning "ensures ULD allocations do not exceed maximum payload capacity"))
+
+  (class :air-cargo-operations/ShipmentTracking
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-operations/DomainGovernedArtifact])
+    (:primary-key :air-cargo-operations/trackingEventId)
+    (:required [:air-cargo-operations/trackingEventId :air-cargo-operations/awbNumber :air-cargo-operations/eventCode :air-cargo-operations/eventLocation :air-cargo-operations/eventTimestamp :air-cargo-operations/isException])
+    (:invariant "If hasDiscrepancy=true on a CargoAcceptance, the pieceCountVerified or weightVerifiedKg must differ from the corresponding CargoBooking valu")
+    (:meaning "validates that physical acceptance matches declared AWB data"))
+
+  (class :air-cargo-operations/SecurityReport
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-operations/DomainGovernedArtifact])
+    (:primary-key :air-cargo-operations/reportId)
+    (:required [:air-cargo-operations/reportId :air-cargo-operations/reportType :air-cargo-operations/submittingEntity :air-cargo-operations/submissionTimestamp :air-cargo-operations/isApproved :air-cargo-operations/relatedAwbNumbers :air-cargo-operations/awbNumber])
+    (:invariant "A CargoAcceptance may only exist if at least one SecurityReport with isApproved=true is linked to the same AirWaybill.")
+    (:meaning "ensures regulatory security reports are filed before cargo is accepted"))
+
+  (class :air-cargo-operations/CargoAcceptance
+    (:extends [:kotoba/Resource])
+    (:implements [:air-cargo-operations/DomainGovernedArtifact])
+    (:primary-key :air-cargo-operations/acceptanceId)
+    (:required [:air-cargo-operations/acceptanceId :air-cargo-operations/awbNumber :air-cargo-operations/acceptanceTimestamp :air-cargo-operations/facilityCode :air-cargo-operations/pieceCountVerified :air-cargo-operations/weightVerifiedKg :air-cargo-operations/hasDiscrepancy])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An acceptance record confirming that cargo has been physically received and checked in at the airport facility."))
+
+  (relation :air-cargo-operations/bookingHasWaybill
+    (:from :air-cargo-operations/CargoBooking)
+    (:to :air-cargo-operations/AirWaybill)
+    (:foreign-key :air-cargo-operations/bookingId))
+
+  (relation :air-cargo-operations/waybillHasTracking
+    (:from :air-cargo-operations/AirWaybill)
+    (:to :air-cargo-operations/ShipmentTracking)
+    (:foreign-key :air-cargo-operations/awbNumber))
+
+  (relation :air-cargo-operations/waybillHasUldAllocation
+    (:from :air-cargo-operations/AirWaybill)
+    (:to :air-cargo-operations/UldAllocation)
+    (:foreign-key :air-cargo-operations/awbNumber))
+
+  (relation :air-cargo-operations/waybillHasSecurityReport
+    (:from :air-cargo-operations/AirWaybill)
+    (:to :air-cargo-operations/SecurityReport)
+    (:foreign-key :air-cargo-operations/awbNumber))
+
+  (relation :air-cargo-operations/waybillHasAcceptance
+    (:from :air-cargo-operations/AirWaybill)
+    (:to :air-cargo-operations/CargoAcceptance)
+    (:foreign-key :air-cargo-operations/awbNumber))
+
+  (action :air-cargo-operations/create-cargo-booking
+    (:target :air-cargo-operations/CargoBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new cargo booking record with origin/destination airports, weight, and piece count. Mirrors the createCargoBooking capability exposed in APP_CAPABILITIES."))
+
+  (action :air-cargo-operations/issue-air-waybill
+    (:target :air-cargo-operations/AirWaybill)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new AWB for a confirmed booking, assigning a carrier code and computing total charges. Mirrors the issueAirWaybill capability."))
+
+  (action :air-cargo-operations/accept-cargo-shipment
+    (:target :air-cargo-operations/CargoAcceptance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records physical acceptance of cargo at the airport facility, verifying piece count and weight against the AWB. Mirrors the acceptCargo capability."))
+
+  (action :air-cargo-operations/allocate-uld-to-flight
+    (:target :air-cargo-operations/UldAllocation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a Unit Load Device to a specific flight number and records the maximum payload capacity."))
+
+  (action :air-cargo-operations/file-security-report
+    (:target :air-cargo-operations/SecurityReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a regulatory security report (RAC, HAZMAT, or LPM) linked to one or more AWB numbers."))
+
+  (action :air-cargo-operations/record-tracking-event
+    (:target :air-cargo-operations/ShipmentTracking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new IATA-coded tracking event to an existing AWB's shipment history."))
+
+)
