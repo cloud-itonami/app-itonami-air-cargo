@@ -1,0 +1,2439 @@
+{
+  "actionTypes": {
+    "accept-cargo-shipment": {
+      "apiName": "accept-cargo-shipment",
+      "description": "Records physical acceptance of cargo at the airport facility, verifying piece count and weight against the AWB. Mirrors the acceptCargo capability.",
+      "displayName": "Accept Cargo Shipment",
+      "operations": [
+        {
+          "objectTypeApiName": "CargoAcceptance",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "acceptanceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AcceptanceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "acceptanceTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AcceptanceTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "awbNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AwbNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "facilityCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FacilityCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hasDiscrepancy": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HasDiscrepancy",
+          "required": false,
+          "typeClasses": []
+        },
+        "pieceCountVerified": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PieceCountVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "weightVerifiedKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WeightVerifiedKg",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.accept-cargo-shipment",
+      "status": "ACTIVE"
+    },
+    "allocate-uld-to-flight": {
+      "apiName": "allocate-uld-to-flight",
+      "description": "Assigns a Unit Load Device to a specific flight number and records the maximum payload capacity.",
+      "displayName": "Allocate ULD to Flight",
+      "operations": [
+        {
+          "objectTypeApiName": "UldAllocation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "allocationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AllocationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "allocationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AllocationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "awbNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AwbNumber",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "flightNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlightNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "loadedWeightKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LoadedWeightKg",
+          "required": false,
+          "typeClasses": []
+        },
+        "maxPayloadKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MaxPayloadKg",
+          "required": false,
+          "typeClasses": []
+        },
+        "uldNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UldNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "uldType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UldType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.allocate-uld-to-flight",
+      "status": "ACTIVE"
+    },
+    "create-cargo-booking": {
+      "apiName": "create-cargo-booking",
+      "description": "Creates a new cargo booking record with origin/destination airports, weight, and piece count. Mirrors the createCargoBooking capability exposed in APP_CAPABILITIES.",
+      "displayName": "Create Cargo Booking",
+      "operations": [
+        {
+          "objectTypeApiName": "CargoBooking",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "bookingId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BookingId",
+          "required": true,
+          "typeClasses": []
+        },
+        "consigneeName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsigneeName",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "destinationAirportCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DestinationAirportCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "grossWeightKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GrossWeightKg",
+          "required": false,
+          "typeClasses": []
+        },
+        "originAirportCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginAirportCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "pieceCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PieceCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "shipperName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShipperName",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-cargo-booking",
+      "status": "ACTIVE"
+    },
+    "file-security-report": {
+      "apiName": "file-security-report",
+      "description": "Submits a regulatory security report (RAC, HAZMAT, or LPM) linked to one or more AWB numbers.",
+      "displayName": "File Security Report",
+      "operations": [
+        {
+          "objectTypeApiName": "SecurityReport",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "awbNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AwbNumber",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "relatedAwbNumbers": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelatedAwbNumbers",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportId",
+          "required": true,
+          "typeClasses": []
+        },
+        "reportType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportType",
+          "required": true,
+          "typeClasses": []
+        },
+        "submissionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmissionTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "submittingEntity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubmittingEntity",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.file-security-report",
+      "status": "ACTIVE"
+    },
+    "issue-air-waybill": {
+      "apiName": "issue-air-waybill",
+      "description": "Issues a new AWB for a confirmed booking, assigning a carrier code and computing total charges. Mirrors the issueAirWaybill capability.",
+      "displayName": "Issue Air Waybill",
+      "operations": [
+        {
+          "objectTypeApiName": "AirWaybill",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "awbNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AwbNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "bookingId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BookingId",
+          "required": false,
+          "typeClasses": []
+        },
+        "carrierCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CarrierCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isMaster": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsMaster",
+          "required": false,
+          "typeClasses": []
+        },
+        "issueTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssueTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "routingStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoutingStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalChargesYen": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalChargesYen",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.issue-air-waybill",
+      "status": "ACTIVE"
+    },
+    "record-tracking-event": {
+      "apiName": "record-tracking-event",
+      "description": "Appends a new IATA-coded tracking event to an existing AWB's shipment history.",
+      "displayName": "Record Tracking Event",
+      "operations": [
+        {
+          "objectTypeApiName": "ShipmentTracking",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "awbNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AwbNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventLocation": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventLocation",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EventTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isException": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsException",
+          "required": false,
+          "typeClasses": []
+        },
+        "trackingEventId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrackingEventId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-tracking-event",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-air-cargo under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AirWaybill": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "booking",
+          "cardinality": "ONE",
+          "displayName": "booking",
+          "foreignKeyPropertyApiName": "bookingId",
+          "linkTypeRid": "ri.CargoBooking.booking-has-waybill.AirWaybill",
+          "objectTypeApiName": "CargoBooking",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "trackingEvents",
+          "cardinality": "MANY",
+          "displayName": "trackingEvents",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-tracking.ShipmentTracking",
+          "objectTypeApiName": "ShipmentTracking",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "uldAllocations",
+          "cardinality": "MANY",
+          "displayName": "uldAllocations",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-uld-allocation.UldAllocation",
+          "objectTypeApiName": "UldAllocation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "securityReports",
+          "cardinality": "MANY",
+          "displayName": "securityReports",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-security-report.SecurityReport",
+          "objectTypeApiName": "SecurityReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "acceptances",
+          "cardinality": "MANY",
+          "displayName": "acceptances",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-acceptance.CargoAcceptance",
+          "objectTypeApiName": "CargoAcceptance",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AirWaybill",
+        "datasources": [],
+        "description": "An AWB document issued for a cargo shipment, serving as the contract of carriage and tracking reference.",
+        "displayName": "Air Waybill",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "awbNumber",
+        "properties": {
+          "awbNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AwbNumber",
+            "rid": "ri.AirWaybill.awbNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bookingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BookingId",
+            "rid": "ri.AirWaybill.bookingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "carrierCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CarrierCode",
+            "rid": "ri.AirWaybill.carrierCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AirWaybill.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AirWaybill.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AirWaybill.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AirWaybill.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isMaster": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsMaster",
+            "rid": "ri.AirWaybill.isMaster",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "issueTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssueTimestamp",
+            "rid": "ri.AirWaybill.issueTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routingStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoutingStatus",
+            "rid": "ri.AirWaybill.routingStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalChargesYen": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalChargesYen",
+            "rid": "ri.AirWaybill.totalChargesYen",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AirWaybill.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AirWaybill.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AirWaybill",
+        "status": "ACTIVE",
+        "titleProperty": "awbNumber"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CargoAcceptance": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "waybill",
+          "cardinality": "ONE",
+          "displayName": "waybill",
+          "foreignKeyPropertyApiName": "awbNumber",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-acceptance.CargoAcceptance",
+          "objectTypeApiName": "AirWaybill",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CargoAcceptance",
+        "datasources": [],
+        "description": "An acceptance record confirming that cargo has been physically received and checked in at the airport facility.",
+        "displayName": "Cargo Acceptance",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "acceptanceId",
+        "properties": {
+          "acceptanceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AcceptanceId",
+            "rid": "ri.CargoAcceptance.acceptanceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "acceptanceTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AcceptanceTimestamp",
+            "rid": "ri.CargoAcceptance.acceptanceTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "awbNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AwbNumber",
+            "rid": "ri.CargoAcceptance.awbNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CargoAcceptance.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CargoAcceptance.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CargoAcceptance.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "facilityCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FacilityCode",
+            "rid": "ri.CargoAcceptance.facilityCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CargoAcceptance.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hasDiscrepancy": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HasDiscrepancy",
+            "rid": "ri.CargoAcceptance.hasDiscrepancy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pieceCountVerified": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PieceCountVerified",
+            "rid": "ri.CargoAcceptance.pieceCountVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CargoAcceptance.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CargoAcceptance.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "weightVerifiedKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WeightVerifiedKg",
+            "rid": "ri.CargoAcceptance.weightVerifiedKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CargoAcceptance",
+        "status": "ACTIVE",
+        "titleProperty": "acceptanceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CargoBooking": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "waybills",
+          "cardinality": "MANY",
+          "displayName": "waybills",
+          "linkTypeRid": "ri.CargoBooking.booking-has-waybill.AirWaybill",
+          "objectTypeApiName": "AirWaybill",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CargoBooking",
+        "datasources": [],
+        "description": "A reservation of air freight capacity for a shipment, created via the createCargoBooking capability.",
+        "displayName": "Cargo Booking",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "bookingId",
+        "properties": {
+          "bookingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BookingId",
+            "rid": "ri.CargoBooking.bookingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consigneeName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsigneeName",
+            "rid": "ri.CargoBooking.consigneeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CargoBooking.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "destinationAirportCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DestinationAirportCode",
+            "rid": "ri.CargoBooking.destinationAirportCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CargoBooking.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CargoBooking.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CargoBooking.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "grossWeightKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "GrossWeightKg",
+            "rid": "ri.CargoBooking.grossWeightKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originAirportCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginAirportCode",
+            "rid": "ri.CargoBooking.originAirportCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pieceCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PieceCount",
+            "rid": "ri.CargoBooking.pieceCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shipperName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShipperName",
+            "rid": "ri.CargoBooking.shipperName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CargoBooking.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CargoBooking.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CargoBooking",
+        "status": "ACTIVE",
+        "titleProperty": "bookingId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SecurityReport": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "waybill",
+          "cardinality": "ONE",
+          "displayName": "waybill",
+          "foreignKeyPropertyApiName": "awbNumber",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-security-report.SecurityReport",
+          "objectTypeApiName": "AirWaybill",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SecurityReport",
+        "datasources": [],
+        "description": "A regulatory security report filed for cargo shipments in accordance with aviation security requirements.",
+        "displayName": "Security Report",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "reportId",
+        "properties": {
+          "awbNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AwbNumber",
+            "rid": "ri.SecurityReport.awbNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SecurityReport.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SecurityReport.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SecurityReport.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SecurityReport.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsApproved",
+            "rid": "ri.SecurityReport.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relatedAwbNumbers": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelatedAwbNumbers",
+            "rid": "ri.SecurityReport.relatedAwbNumbers",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReportId",
+            "rid": "ri.SecurityReport.reportId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReportType",
+            "rid": "ri.SecurityReport.reportType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submissionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmissionTimestamp",
+            "rid": "ri.SecurityReport.submissionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittingEntity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubmittingEntity",
+            "rid": "ri.SecurityReport.submittingEntity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SecurityReport.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SecurityReport.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SecurityReport",
+        "status": "ACTIVE",
+        "titleProperty": "reportId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ShipmentTracking": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "waybill",
+          "cardinality": "ONE",
+          "displayName": "waybill",
+          "foreignKeyPropertyApiName": "awbNumber",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-tracking.ShipmentTracking",
+          "objectTypeApiName": "AirWaybill",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ShipmentTracking",
+        "datasources": [],
+        "description": "A tracking event record for a cargo shipment, updated as the shipment progresses through the network.",
+        "displayName": "Shipment Tracking",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "trackingEventId",
+        "properties": {
+          "awbNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AwbNumber",
+            "rid": "ri.ShipmentTracking.awbNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ShipmentTracking.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ShipmentTracking.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventCode",
+            "rid": "ri.ShipmentTracking.eventCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventLocation": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventLocation",
+            "rid": "ri.ShipmentTracking.eventLocation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EventTimestamp",
+            "rid": "ri.ShipmentTracking.eventTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ShipmentTracking.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ShipmentTracking.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isException": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsException",
+            "rid": "ri.ShipmentTracking.isException",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackingEventId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrackingEventId",
+            "rid": "ri.ShipmentTracking.trackingEventId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ShipmentTracking.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ShipmentTracking.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ShipmentTracking",
+        "status": "ACTIVE",
+        "titleProperty": "trackingEventId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "UldAllocation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "waybill",
+          "cardinality": "ONE",
+          "displayName": "waybill",
+          "foreignKeyPropertyApiName": "awbNumber",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-uld-allocation.UldAllocation",
+          "objectTypeApiName": "AirWaybill",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "UldAllocation",
+        "datasources": [],
+        "description": "An allocation record assigning a Unit Load Device to a flight for cargo loading.",
+        "displayName": "ULD Allocation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "allocationId",
+        "properties": {
+          "allocationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AllocationId",
+            "rid": "ri.UldAllocation.allocationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "allocationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AllocationTimestamp",
+            "rid": "ri.UldAllocation.allocationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "awbNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AwbNumber",
+            "rid": "ri.UldAllocation.awbNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.UldAllocation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.UldAllocation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.UldAllocation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flightNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlightNumber",
+            "rid": "ri.UldAllocation.flightNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.UldAllocation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "loadedWeightKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LoadedWeightKg",
+            "rid": "ri.UldAllocation.loadedWeightKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxPayloadKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MaxPayloadKg",
+            "rid": "ri.UldAllocation.maxPayloadKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "uldNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UldNumber",
+            "rid": "ri.UldAllocation.uldNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "uldType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UldType",
+            "rid": "ri.UldAllocation.uldType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.UldAllocation.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.UldAllocation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.UldAllocation",
+        "status": "ACTIVE",
+        "titleProperty": "allocationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiAirCargo",
+    "description": "Thin edge ontology for air cargo operations covering booking, AWB issuance, ULD allocation, tracking, and security reporting as exposed through the app-itonami-air-cargo Cloudflare Worker.",
+    "displayName": "Air Cargo Operations Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-cargo-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
