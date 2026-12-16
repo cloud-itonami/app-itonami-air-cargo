@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordTrackingEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    awbNumber: {
-      displayName: 'AwbNumber';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,14 +29,14 @@ export namespace recordTrackingEvent {
       nullable: false;
       type: 'boolean';
     };
-    eventCode: {
-      displayName: 'EventCode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    eventLocation: {
-      displayName: 'EventLocation';
+    eventCode: {
+      displayName: 'EventCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -44,7 +44,7 @@ export namespace recordTrackingEvent {
     eventTimestamp: {
       displayName: 'EventTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     executionMode: {
@@ -59,16 +59,34 @@ export namespace recordTrackingEvent {
       nullable: false;
       type: 'string';
     };
-    isException: {
-      displayName: 'IsException';
+    isMilestone: {
+      displayName: 'IsMilestone';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    trackingEventId: {
-      displayName: 'TrackingEventId';
+    locationCode: {
+      displayName: 'LocationCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusMessage: {
+      displayName: 'StatusMessage';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +104,34 @@ export namespace recordTrackingEvent {
   };
 
   /**
-   * Appends a new IATA-coded tracking event to an existing AWB's shipment history.
+   * Records a new tracking event for a shipment, capturing location, status, and timestamp.
    */
   export interface Params {
-    readonly awbNumber: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly eventCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly eventLocation: ActionParam.PrimitiveType<'string'>;
-
-    readonly eventTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly eventTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isException?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isMilestone?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly trackingEventId: ActionParam.PrimitiveType<'string'>;
+    readonly locationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusMessage?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordTrackingEvent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends a new IATA-coded tracking event to an existing AWB's shipment history.
+     * Records a new tracking event for a shipment, capturing location, status, and timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordTrackingEvent.Params,
@@ -132,29 +156,32 @@ export namespace recordTrackingEvent {
 }
 
 /**
- * Appends a new IATA-coded tracking event to an existing AWB's shipment history.
+ * Records a new tracking event for a shipment, capturing location, status, and timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} awbNumber
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} eventCode
- * @param {ActionParam.PrimitiveType<"string">} eventLocation
- * @param {ActionParam.PrimitiveType<"timestamp">} [eventTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} eventTimestamp
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isException]
- * @param {ActionParam.PrimitiveType<"string">} trackingEventId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isMilestone]
+ * @param {ActionParam.PrimitiveType<"string">} locationCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [statusMessage]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordTrackingEvent extends ActionDefinition<recordTrackingEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordTrackingEvent';
-    description: "Appends a new IATA-coded tracking event to an existing AWB's shipment history.";
+    description: 'Records a new tracking event for a shipment, capturing location, status, and timestamp.';
     displayName: 'Record Tracking Event';
     modifiedEntities: {
       ShipmentTracking: {

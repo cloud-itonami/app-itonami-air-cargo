@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AirWaybill } from './AirWaybill.js';
+import type { CargoBooking } from './CargoBooking.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +17,33 @@ import type {
 
 export namespace SecurityReport {
   export type PropertyKeys =
-    | 'awbNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'filingTimestamp'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'relatedAwbNumbers'
-    | 'reportId'
-    | 'reportType'
-    | 'submissionTimestamp'
-    | 'submittingEntity'
+    | 'isRestrictedItemsDetected'
+    | 'ontologyVerificationState'
+    | 'reportReference'
+    | 'repositoryAnchorId'
+    | 'reviewerId'
+    | 'riskAssessmentScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly waybill: $SingleLinkAccessor<AirWaybill>;
+    readonly bookings: $SingleLinkAccessor<CargoBooking>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AwbNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly awbNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +59,21 @@ export namespace SecurityReport {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FilingTimestamp'
+     */
+    readonly filingTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +83,39 @@ export namespace SecurityReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'IsRestrictedItemsDetected'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly isRestrictedItemsDetected: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelatedAwbNumbers'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly relatedAwbNumbers: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'ReportReference'
      */
-    readonly reportId: $PropType['string'];
+    readonly reportReference: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionTimestamp'
+     *   display name: 'ReviewerId'
      */
-    readonly submissionTimestamp: $PropType['timestamp'] | undefined;
+    readonly reviewerId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittingEntity'
+     *   display name: 'RiskAssessmentScore'
      */
-    readonly submittingEntity: $PropType['string'] | undefined;
+    readonly riskAssessmentScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface SecurityReport extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SecurityReport';
-  primaryKeyApiName: 'reportId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SecurityReport.ObjectSet;
     props: SecurityReport.Props;
     linksType: SecurityReport.Links;
     strictProps: SecurityReport.StrictProps;
-    requiredProps: 'reportId';
+    requiredProps: 'entityId';
     apiName: 'SecurityReport';
-    description: 'A regulatory security report filed for cargo shipments in accordance with aviation security requirements.';
+    description: 'A regulatory security report filed for cargo shipments, covering known-good supply chain verification and restricted items screening.';
     displayName: 'Security Report';
     icon: {
       type: 'blueprint';
@@ -153,24 +167,24 @@ export interface SecurityReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      waybill: $ObjectMetadata.Link<AirWaybill, false>;
+      bookings: $ObjectMetadata.Link<CargoBooking, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reportId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AwbNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      awbNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +200,21 @@ export interface SecurityReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FilingTimestamp'
+       */
+      filingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +224,39 @@ export interface SecurityReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'IsRestrictedItemsDetected'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRestrictedItemsDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelatedAwbNumbers'
+       *   display name: 'OntologyVerificationState'
        */
-      relatedAwbNumbers: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'ReportReference'
        */
-      reportId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      reportReference: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportType'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionTimestamp'
+       *   display name: 'ReviewerId'
        */
-      submissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittingEntity'
+       *   display name: 'RiskAssessmentScore'
        */
-      submittingEntity: $PropertyDef<'string', 'nullable', 'single'>;
+      riskAssessmentScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface SecurityReport extends $ObjectTypeDefinition {
     };
     rid: 'ri.SecurityReport';
     status: 'ACTIVE';
-    titleProperty: 'reportId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const SecurityReport = {
   type: 'object',
   apiName: 'SecurityReport',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reportId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SecurityReport',

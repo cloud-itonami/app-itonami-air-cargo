@@ -15,6 +15,8 @@ export {
   AirWaybill,
   CargoAcceptance,
   CargoBooking,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SecurityReport,
   ShipmentTracking,
   UldAllocation,
