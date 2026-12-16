@@ -2,7 +2,7 @@
   "actionTypes": {
     "accept-cargo-shipment": {
       "apiName": "accept-cargo-shipment",
-      "description": "Records physical acceptance of cargo at the airport facility, verifying piece count and weight against the AWB. Mirrors the acceptCargo capability.",
+      "description": "Accepts and checks in cargo at the carrier facility, verifying piece count and weight against the booking.",
       "displayName": "Accept Cargo Shipment",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "acceptanceId": {
+        "acceptanceReference": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AcceptanceId",
+          "displayName": "AcceptanceReference",
           "required": true,
           "typeClasses": []
         },
@@ -29,13 +29,13 @@
           "required": true,
           "typeClasses": []
         },
-        "awbNumber": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AwbNumber",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -53,6 +53,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -82,15 +91,6 @@
               }
             }
           }
-        },
-        "facilityCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FacilityCode",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -127,12 +127,21 @@
             }
           }
         },
-        "hasDiscrepancy": {
+        "isDiscrepancyFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "HasDiscrepancy",
+          "displayName": "IsDiscrepancyFlagged",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -142,6 +151,15 @@
           },
           "description": "",
           "displayName": "PieceCountVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "allocate-uld-to-flight": {
       "apiName": "allocate-uld-to-flight",
-      "description": "Assigns a Unit Load Device to a specific flight number and records the maximum payload capacity.",
+      "description": "Allocates a Unit Load Device to a specific flight, recording payload capacity and allocated weight.",
       "displayName": "Allocate ULD to Flight",
       "operations": [
         {
@@ -187,13 +205,13 @@
         }
       ],
       "parameters": {
-        "allocationId": {
+        "allocatedWeightKg": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AllocationId",
-          "required": true,
+          "displayName": "AllocatedWeightKg",
+          "required": false,
           "typeClasses": []
         },
         "allocationTimestamp": {
@@ -205,12 +223,12 @@
           "required": false,
           "typeClasses": []
         },
-        "awbNumber": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AwbNumber",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -229,6 +247,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -303,12 +330,12 @@
             }
           }
         },
-        "loadedWeightKg": {
+        "isContaminated": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LoadedWeightKg",
+          "displayName": "IsContaminated",
           "required": false,
           "typeClasses": []
         },
@@ -318,24 +345,33 @@
           },
           "description": "",
           "displayName": "MaxPayloadKg",
-          "required": false,
-          "typeClasses": []
-        },
-        "uldNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UldNumber",
           "required": true,
           "typeClasses": []
         },
-        "uldType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "UldType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "uldId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UldId",
           "required": true,
           "typeClasses": []
         },
@@ -363,7 +399,7 @@
     },
     "create-cargo-booking": {
       "apiName": "create-cargo-booking",
-      "description": "Creates a new cargo booking record with origin/destination airports, weight, and piece count. Mirrors the createCargoBooking capability exposed in APP_CAPABILITIES.",
+      "description": "Creates a new cargo booking record with shipper, consignee, and cargo details.",
       "displayName": "Create Cargo Booking",
       "operations": [
         {
@@ -372,13 +408,31 @@
         }
       ],
       "parameters": {
-        "bookingId": {
+        "bookingReference": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BookingId",
+          "displayName": "BookingReference",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cargoDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CargoDescription",
+          "required": false,
           "typeClasses": []
         },
         "consigneeName": {
@@ -399,21 +453,21 @@
           "required": true,
           "typeClasses": []
         },
-        "destinationAirportCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DestinationAirportCode",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -488,13 +542,13 @@
           "required": false,
           "typeClasses": []
         },
-        "originAirportCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OriginAirportCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pieceCount": {
@@ -503,6 +557,15 @@
           },
           "description": "",
           "displayName": "PieceCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -539,7 +602,7 @@
     },
     "file-security-report": {
       "apiName": "file-security-report",
-      "description": "Submits a regulatory security report (RAC, HAZMAT, or LPM) linked to one or more AWB numbers.",
+      "description": "Files a security report for a cargo booking, including risk assessment and restricted items screening results.",
       "displayName": "File Security Report",
       "operations": [
         {
@@ -548,12 +611,12 @@
         }
       ],
       "parameters": {
-        "awbNumber": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AwbNumber",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -572,6 +635,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -601,6 +673,15 @@
               }
             }
           }
+        },
+        "filingTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FilingTimestamp",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -637,57 +718,57 @@
             }
           }
         },
-        "isApproved": {
+        "isRestrictedItemsDetected": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "IsRestrictedItemsDetected",
           "required": false,
           "typeClasses": []
         },
-        "relatedAwbNumbers": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelatedAwbNumbers",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "reportId": {
+        "reportReference": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "ReportReference",
           "required": true,
           "typeClasses": []
         },
-        "reportType": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportType",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "submissionTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SubmissionTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "submittingEntity": {
+        "reviewerId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubmittingEntity",
+          "displayName": "ReviewerId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskAssessmentScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskAssessmentScore",
           "required": true,
           "typeClasses": []
         },
@@ -715,7 +796,7 @@
     },
     "issue-air-waybill": {
       "apiName": "issue-air-waybill",
-      "description": "Issues a new AWB for a confirmed booking, assigning a carrier code and computing total charges. Mirrors the issueAirWaybill capability.",
+      "description": "Issues a new air waybill linked to an existing cargo booking, generating the AWB number and validation digest.",
       "displayName": "Issue Air Waybill",
       "operations": [
         {
@@ -733,22 +814,13 @@
           "required": true,
           "typeClasses": []
         },
-        "bookingId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BookingId",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "carrierCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CarrierCode",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -766,6 +838,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -831,12 +912,12 @@
             }
           }
         },
-        "isMaster": {
+        "isMasterWaybill": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsMaster",
+          "displayName": "IsMasterWaybill",
           "required": false,
           "typeClasses": []
         },
@@ -849,22 +930,40 @@
           "required": true,
           "typeClasses": []
         },
-        "routingStatus": {
+        "issuingCarrierCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoutingStatus",
+          "displayName": "IssuingCarrierCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "totalChargesYen": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalChargedWeightKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TotalChargesYen",
-          "required": true,
+          "displayName": "TotalChargedWeightKg",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -891,7 +990,7 @@
     },
     "record-tracking-event": {
       "apiName": "record-tracking-event",
-      "description": "Appends a new IATA-coded tracking event to an existing AWB's shipment history.",
+      "description": "Records a new tracking event for a shipment, capturing location, status, and timestamp.",
       "displayName": "Record Tracking Event",
       "operations": [
         {
@@ -900,13 +999,13 @@
         }
       ],
       "parameters": {
-        "awbNumber": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AwbNumber",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -927,6 +1026,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "eventCode": {
           "dataType": {
             "type": "string"
@@ -936,22 +1044,13 @@
           "required": true,
           "typeClasses": []
         },
-        "eventLocation": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventLocation",
-          "required": true,
-          "typeClasses": []
-        },
         "eventTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "EventTimestamp",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -1016,22 +1115,49 @@
             }
           }
         },
-        "isException": {
+        "isMilestone": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsException",
+          "displayName": "IsMilestone",
           "required": false,
           "typeClasses": []
         },
-        "trackingEventId": {
+        "locationCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TrackingEventId",
+          "displayName": "LocationCode",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusMessage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusMessage",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1059,117 +1185,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-air-cargo under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AirWaybill": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,20 +1296,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "booking",
+          "apiName": "bookings",
           "cardinality": "ONE",
-          "displayName": "booking",
-          "foreignKeyPropertyApiName": "bookingId",
+          "displayName": "bookings",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CargoBooking.booking-has-waybill.AirWaybill",
           "objectTypeApiName": "CargoBooking",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "trackingEvents",
-          "cardinality": "MANY",
-          "displayName": "trackingEvents",
-          "linkTypeRid": "ri.AirWaybill.waybill-has-tracking.ShipmentTracking",
-          "objectTypeApiName": "ShipmentTracking",
           "status": "ACTIVE"
         },
         {
@@ -1203,19 +1313,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "securityReports",
+          "apiName": "trackingEvents",
           "cardinality": "MANY",
-          "displayName": "securityReports",
-          "linkTypeRid": "ri.AirWaybill.waybill-has-security-report.SecurityReport",
-          "objectTypeApiName": "SecurityReport",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "acceptances",
-          "cardinality": "MANY",
-          "displayName": "acceptances",
-          "linkTypeRid": "ri.AirWaybill.waybill-has-acceptance.CargoAcceptance",
-          "objectTypeApiName": "CargoAcceptance",
+          "displayName": "trackingEvents",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-tracking-events.ShipmentTracking",
+          "objectTypeApiName": "ShipmentTracking",
           "status": "ACTIVE"
         }
       ],
@@ -1223,7 +1325,7 @@
         "aliases": [],
         "apiName": "AirWaybill",
         "datasources": [],
-        "description": "An AWB document issued for a cargo shipment, serving as the contract of carriage and tracking reference.",
+        "description": "An air waybill (AWB) document that serves as the contract of carriage and receipt for an air cargo shipment.",
         "displayName": "Air Waybill",
         "icon": {
           "color": "#2D72D2",
@@ -1231,7 +1333,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "awbNumber",
+        "primaryKey": "entityId",
         "properties": {
           "awbNumber": {
             "dataType": {
@@ -1245,24 +1347,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "bookingId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BookingId",
-            "rid": "ri.AirWaybill.bookingId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "carrierCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CarrierCode",
-            "rid": "ri.AirWaybill.carrierCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AirWaybill.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1293,6 +1383,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AirWaybill.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1317,12 +1419,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMaster": {
+          "isMasterWaybill": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsMaster",
-            "rid": "ri.AirWaybill.isMaster",
+            "displayName": "IsMasterWaybill",
+            "rid": "ri.AirWaybill.isMasterWaybill",
             "status": {
               "type": "active"
             },
@@ -1341,24 +1443,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routingStatus": {
+          "issuingCarrierCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoutingStatus",
-            "rid": "ri.AirWaybill.routingStatus",
+            "displayName": "IssuingCarrierCode",
+            "rid": "ri.AirWaybill.issuingCarrierCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalChargesYen": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AirWaybill.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AirWaybill.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalChargedWeightKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TotalChargesYen",
-            "rid": "ri.AirWaybill.totalChargesYen",
+            "displayName": "TotalChargedWeightKg",
+            "rid": "ri.AirWaybill.totalChargedWeightKg",
             "status": {
               "type": "active"
             },
@@ -1392,14 +1518,14 @@
         },
         "rid": "ri.AirWaybill",
         "status": "ACTIVE",
-        "titleProperty": "awbNumber"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CargoAcceptance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1408,12 +1534,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "waybill",
+          "apiName": "bookings",
           "cardinality": "ONE",
-          "displayName": "waybill",
-          "foreignKeyPropertyApiName": "awbNumber",
-          "linkTypeRid": "ri.AirWaybill.waybill-has-acceptance.CargoAcceptance",
-          "objectTypeApiName": "AirWaybill",
+          "displayName": "bookings",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CargoBooking.booking-has-acceptance.CargoAcceptance",
+          "objectTypeApiName": "CargoBooking",
           "status": "ACTIVE"
         }
       ],
@@ -1421,7 +1547,7 @@
         "aliases": [],
         "apiName": "CargoAcceptance",
         "datasources": [],
-        "description": "An acceptance record confirming that cargo has been physically received and checked in at the airport facility.",
+        "description": "An acceptance record confirming that cargo has been received and checked in at the carrier facility.",
         "displayName": "Cargo Acceptance",
         "icon": {
           "color": "#2D72D2",
@@ -1429,14 +1555,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "acceptanceId",
+        "primaryKey": "entityId",
         "properties": {
-          "acceptanceId": {
+          "acceptanceReference": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AcceptanceId",
-            "rid": "ri.CargoAcceptance.acceptanceId",
+            "displayName": "AcceptanceReference",
+            "rid": "ri.CargoAcceptance.acceptanceReference",
             "status": {
               "type": "active"
             },
@@ -1455,12 +1581,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "awbNumber": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AwbNumber",
-            "rid": "ri.CargoAcceptance.awbNumber",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CargoAcceptance.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1491,24 +1617,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.CargoAcceptance.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.CargoAcceptance.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "facilityCode": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FacilityCode",
-            "rid": "ri.CargoAcceptance.facilityCode",
+            "displayName": "ExecutionMode",
+            "rid": "ri.CargoAcceptance.executionMode",
             "status": {
               "type": "active"
             },
@@ -1527,12 +1653,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasDiscrepancy": {
+          "isDiscrepancyFlagged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasDiscrepancy",
-            "rid": "ri.CargoAcceptance.hasDiscrepancy",
+            "displayName": "IsDiscrepancyFlagged",
+            "rid": "ri.CargoAcceptance.isDiscrepancyFlagged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CargoAcceptance.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1545,6 +1683,18 @@
             },
             "displayName": "PieceCountVerified",
             "rid": "ri.CargoAcceptance.pieceCountVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CargoAcceptance.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1590,14 +1740,14 @@
         },
         "rid": "ri.CargoAcceptance",
         "status": "ACTIVE",
-        "titleProperty": "acceptanceId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CargoBooking": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1612,13 +1762,47 @@
           "linkTypeRid": "ri.CargoBooking.booking-has-waybill.AirWaybill",
           "objectTypeApiName": "AirWaybill",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "securityReports",
+          "cardinality": "MANY",
+          "displayName": "securityReports",
+          "linkTypeRid": "ri.CargoBooking.booking-has-security-report.SecurityReport",
+          "objectTypeApiName": "SecurityReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "acceptances",
+          "cardinality": "MANY",
+          "displayName": "acceptances",
+          "linkTypeRid": "ri.CargoBooking.booking-has-acceptance.CargoAcceptance",
+          "objectTypeApiName": "CargoAcceptance",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-cargo-operations-to-repository-anchor.CargoBooking",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-cargo-operations-to-canonical-parent.CargoBooking",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "CargoBooking",
         "datasources": [],
-        "description": "A reservation of air freight capacity for a shipment, created via the createCargoBooking capability.",
+        "description": "A booking record for air cargo transport, capturing shipper and consignee details, cargo description, and scheduled flight.",
         "displayName": "Cargo Booking",
         "icon": {
           "color": "#2D72D2",
@@ -1626,14 +1810,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "bookingId",
+        "primaryKey": "entityId",
         "properties": {
-          "bookingId": {
+          "bookingReference": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BookingId",
-            "rid": "ri.CargoBooking.bookingId",
+            "displayName": "BookingReference",
+            "rid": "ri.CargoBooking.bookingReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CargoBooking.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cargoDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CargoDescription",
+            "rid": "ri.CargoBooking.cargoDescription",
             "status": {
               "type": "active"
             },
@@ -1664,24 +1872,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationAirportCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DestinationAirportCode",
-            "rid": "ri.CargoBooking.destinationAirportCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CargoBooking.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CargoBooking.entityId",
             "status": {
               "type": "active"
             },
@@ -1724,12 +1932,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originAirportCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginAirportCode",
-            "rid": "ri.CargoBooking.originAirportCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CargoBooking.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1742,6 +1950,18 @@
             },
             "displayName": "PieceCount",
             "rid": "ri.CargoBooking.pieceCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CargoBooking.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1787,14 +2007,14 @@
         },
         "rid": "ri.CargoBooking",
         "status": "ACTIVE",
-        "titleProperty": "bookingId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SecurityReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1803,12 +2023,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "waybill",
+          "apiName": "bookings",
           "cardinality": "ONE",
-          "displayName": "waybill",
-          "foreignKeyPropertyApiName": "awbNumber",
-          "linkTypeRid": "ri.AirWaybill.waybill-has-security-report.SecurityReport",
-          "objectTypeApiName": "AirWaybill",
+          "displayName": "bookings",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CargoBooking.booking-has-security-report.SecurityReport",
+          "objectTypeApiName": "CargoBooking",
           "status": "ACTIVE"
         }
       ],
@@ -1816,7 +2036,7 @@
         "aliases": [],
         "apiName": "SecurityReport",
         "datasources": [],
-        "description": "A regulatory security report filed for cargo shipments in accordance with aviation security requirements.",
+        "description": "A regulatory security report filed for cargo shipments, covering known-good supply chain verification and restricted items screening.",
         "displayName": "Security Report",
         "icon": {
           "color": "#2D72D2",
@@ -1824,14 +2044,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reportId",
+        "primaryKey": "entityId",
         "properties": {
-          "awbNumber": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AwbNumber",
-            "rid": "ri.SecurityReport.awbNumber",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SecurityReport.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1862,12 +2082,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SecurityReport.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.SecurityReport.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "filingTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FilingTimestamp",
+            "rid": "ri.SecurityReport.filingTimestamp",
             "status": {
               "type": "active"
             },
@@ -1886,72 +2130,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "isRestrictedItemsDetected": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.SecurityReport.isApproved",
+            "displayName": "IsRestrictedItemsDetected",
+            "rid": "ri.SecurityReport.isRestrictedItemsDetected",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relatedAwbNumbers": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelatedAwbNumbers",
-            "rid": "ri.SecurityReport.relatedAwbNumbers",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SecurityReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "reportReference": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.SecurityReport.reportId",
+            "displayName": "ReportReference",
+            "rid": "ri.SecurityReport.reportReference",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportType": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportType",
-            "rid": "ri.SecurityReport.reportType",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SecurityReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submissionTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SubmissionTimestamp",
-            "rid": "ri.SecurityReport.submissionTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "submittingEntity": {
+          "reviewerId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubmittingEntity",
-            "rid": "ri.SecurityReport.submittingEntity",
+            "displayName": "ReviewerId",
+            "rid": "ri.SecurityReport.reviewerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskAssessmentScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RiskAssessmentScore",
+            "rid": "ri.SecurityReport.riskAssessmentScore",
             "status": {
               "type": "active"
             },
@@ -1985,14 +2229,14 @@
         },
         "rid": "ri.SecurityReport",
         "status": "ACTIVE",
-        "titleProperty": "reportId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShipmentTracking": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2004,8 +2248,8 @@
           "apiName": "waybill",
           "cardinality": "ONE",
           "displayName": "waybill",
-          "foreignKeyPropertyApiName": "awbNumber",
-          "linkTypeRid": "ri.AirWaybill.waybill-has-tracking.ShipmentTracking",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AirWaybill.waybill-has-tracking-events.ShipmentTracking",
           "objectTypeApiName": "AirWaybill",
           "status": "ACTIVE"
         }
@@ -2014,7 +2258,7 @@
         "aliases": [],
         "apiName": "ShipmentTracking",
         "datasources": [],
-        "description": "A tracking event record for a cargo shipment, updated as the shipment progresses through the network.",
+        "description": "A tracking event record capturing the status and location of a cargo shipment at a given point in its journey.",
         "displayName": "Shipment Tracking",
         "icon": {
           "color": "#2D72D2",
@@ -2022,14 +2266,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "trackingEventId",
+        "primaryKey": "entityId",
         "properties": {
-          "awbNumber": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AwbNumber",
-            "rid": "ri.ShipmentTracking.awbNumber",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShipmentTracking.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2060,24 +2304,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventCode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventCode",
-            "rid": "ri.ShipmentTracking.eventCode",
+            "displayName": "EntityId",
+            "rid": "ri.ShipmentTracking.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventLocation": {
+          "eventCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventLocation",
-            "rid": "ri.ShipmentTracking.eventLocation",
+            "displayName": "EventCode",
+            "rid": "ri.ShipmentTracking.eventCode",
             "status": {
               "type": "active"
             },
@@ -2120,24 +2364,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isException": {
+          "isMilestone": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsException",
-            "rid": "ri.ShipmentTracking.isException",
+            "displayName": "IsMilestone",
+            "rid": "ri.ShipmentTracking.isMilestone",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trackingEventId": {
+          "locationCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TrackingEventId",
-            "rid": "ri.ShipmentTracking.trackingEventId",
+            "displayName": "LocationCode",
+            "rid": "ri.ShipmentTracking.locationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShipmentTracking.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShipmentTracking.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusMessage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusMessage",
+            "rid": "ri.ShipmentTracking.statusMessage",
             "status": {
               "type": "active"
             },
@@ -2171,14 +2451,14 @@
         },
         "rid": "ri.ShipmentTracking",
         "status": "ACTIVE",
-        "titleProperty": "trackingEventId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "UldAllocation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2190,7 +2470,7 @@
           "apiName": "waybill",
           "cardinality": "ONE",
           "displayName": "waybill",
-          "foreignKeyPropertyApiName": "awbNumber",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.AirWaybill.waybill-has-uld-allocation.UldAllocation",
           "objectTypeApiName": "AirWaybill",
           "status": "ACTIVE"
@@ -2200,7 +2480,7 @@
         "aliases": [],
         "apiName": "UldAllocation",
         "datasources": [],
-        "description": "An allocation record assigning a Unit Load Device to a flight for cargo loading.",
+        "description": "An allocation record assigning a Unit Load Device (ULD) to a specific flight for cargo consolidation.",
         "displayName": "ULD Allocation",
         "icon": {
           "color": "#2D72D2",
@@ -2208,14 +2488,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "allocationId",
+        "primaryKey": "entityId",
         "properties": {
-          "allocationId": {
+          "allocatedWeightKg": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "AllocationId",
-            "rid": "ri.UldAllocation.allocationId",
+            "displayName": "AllocatedWeightKg",
+            "rid": "ri.UldAllocation.allocatedWeightKg",
             "status": {
               "type": "active"
             },
@@ -2234,12 +2514,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "awbNumber": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AwbNumber",
-            "rid": "ri.UldAllocation.awbNumber",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.UldAllocation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2264,6 +2544,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.UldAllocation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.UldAllocation.entityId",
             "status": {
               "type": "active"
             },
@@ -2306,12 +2598,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "loadedWeightKg": {
+          "isContaminated": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "LoadedWeightKg",
-            "rid": "ri.UldAllocation.loadedWeightKg",
+            "displayName": "IsContaminated",
+            "rid": "ri.UldAllocation.isContaminated",
             "status": {
               "type": "active"
             },
@@ -2330,24 +2622,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "uldNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "UldNumber",
-            "rid": "ri.UldAllocation.uldNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.UldAllocation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "uldType": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "UldType",
-            "rid": "ri.UldAllocation.uldType",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.UldAllocation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "uldId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UldId",
+            "rid": "ri.UldAllocation.uldId",
             "status": {
               "type": "active"
             },
@@ -2381,57 +2685,179 @@
         },
         "rid": "ri.UldAllocation",
         "status": "ACTIVE",
-        "titleProperty": "allocationId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airCargoOperationsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "airCargoOperationsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-cargo-operations-to-repository-anchor.CargoBooking",
+          "objectTypeApiName": "CargoBooking",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airCargoOperationsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "airCargoOperationsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-cargo-operations-to-canonical-parent.CargoBooking",
+          "objectTypeApiName": "CargoBooking",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAirCargo",
-    "description": "Thin edge ontology for air cargo operations covering booking, AWB issuance, ULD allocation, tracking, and security reporting as exposed through the app-itonami-air-cargo Cloudflare Worker.",
+    "description": "Ontology for air cargo booking, waybill issuance, ULD allocation, security reporting, and shipment tracking across the itonami air-cargo appview edge.",
     "displayName": "Air Cargo Operations Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-cargo-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace acceptCargoShipment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acceptanceId: {
-      displayName: 'AcceptanceId';
+    acceptanceReference: {
+      displayName: 'AcceptanceReference';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -23,10 +23,10 @@ export namespace acceptCargoShipment {
       nullable: false;
       type: 'timestamp';
     };
-    awbNumber: {
-      displayName: 'AwbNumber';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,14 +41,14 @@ export namespace acceptCargoShipment {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    facilityCode: {
-      displayName: 'FacilityCode';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +59,29 @@ export namespace acceptCargoShipment {
       nullable: false;
       type: 'string';
     };
-    hasDiscrepancy: {
-      displayName: 'HasDiscrepancy';
+    isDiscrepancyFlagged: {
+      displayName: 'IsDiscrepancyFlagged';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     pieceCountVerified: {
       displayName: 'PieceCountVerified';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,28 +104,32 @@ export namespace acceptCargoShipment {
   };
 
   /**
-   * Records physical acceptance of cargo at the airport facility, verifying piece count and weight against the AWB. Mirrors the acceptCargo capability.
+   * Accepts and checks in cargo at the carrier facility, verifying piece count and weight against the booking.
    */
   export interface Params {
-    readonly acceptanceId: ActionParam.PrimitiveType<'string'>;
+    readonly acceptanceReference: ActionParam.PrimitiveType<'string'>;
 
     readonly acceptanceTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly awbNumber: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly facilityCode: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasDiscrepancy?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDiscrepancyFlagged?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pieceCountVerified?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pieceCountVerified: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace acceptCargoShipment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records physical acceptance of cargo at the airport facility, verifying piece count and weight against the AWB. Mirrors the acceptCargo capability.
+     * Accepts and checks in cargo at the carrier facility, verifying piece count and weight against the booking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acceptCargoShipment.Params,
@@ -140,22 +156,24 @@ export namespace acceptCargoShipment {
 }
 
 /**
- * Records physical acceptance of cargo at the airport facility, verifying piece count and weight against the AWB. Mirrors the acceptCargo capability.
+ * Accepts and checks in cargo at the carrier facility, verifying piece count and weight against the booking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} acceptanceId
+ * @param {ActionParam.PrimitiveType<"string">} acceptanceReference
  * @param {ActionParam.PrimitiveType<"timestamp">} acceptanceTimestamp
- * @param {ActionParam.PrimitiveType<"string">} awbNumber
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} facilityCode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasDiscrepancy]
- * @param {ActionParam.PrimitiveType<"integer">} [pieceCountVerified]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDiscrepancyFlagged]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} pieceCountVerified
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"double">} [weightVerifiedKg]
@@ -163,7 +181,7 @@ export namespace acceptCargoShipment {
 export interface acceptCargoShipment extends ActionDefinition<acceptCargoShipment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acceptCargoShipment';
-    description: 'Records physical acceptance of cargo at the airport facility, verifying piece count and weight against the AWB. Mirrors the acceptCargo capability.';
+    description: 'Accepts and checks in cargo at the carrier facility, verifying piece count and weight against the booking.';
     displayName: 'Accept Cargo Shipment';
     modifiedEntities: {
       CargoAcceptance: {

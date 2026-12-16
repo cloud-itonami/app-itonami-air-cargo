@@ -2,10 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CargoBooking } from './CargoBooking.js';
-import type { ShipmentTracking } from './ShipmentTracking.js';
 import type { UldAllocation } from './UldAllocation.js';
-import type { SecurityReport } from './SecurityReport.js';
-import type { CargoAcceptance } from './CargoAcceptance.js';
+import type { ShipmentTracking } from './ShipmentTracking.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -22,23 +20,23 @@ import type {
 export namespace AirWaybill {
   export type PropertyKeys =
     | 'awbNumber'
-    | 'bookingId'
-    | 'carrierCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMaster'
+    | 'isMasterWaybill'
     | 'issueTimestamp'
-    | 'routingStatus'
-    | 'totalChargesYen'
+    | 'issuingCarrierCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalChargedWeightKg'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly acceptances: CargoAcceptance.ObjectSet;
-    readonly booking: $SingleLinkAccessor<CargoBooking>;
-    readonly securityReports: SecurityReport.ObjectSet;
+    readonly bookings: $SingleLinkAccessor<CargoBooking>;
     readonly trackingEvents: ShipmentTracking.ObjectSet;
     readonly uldAllocations: UldAllocation.ObjectSet;
   }
@@ -49,19 +47,13 @@ export namespace AirWaybill {
      *
      *   display name: 'AwbNumber'
      */
-    readonly awbNumber: $PropType['string'];
+    readonly awbNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CarrierCode'
-     */
-    readonly carrierCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,6 +69,12 @@ export namespace AirWaybill {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -89,9 +87,9 @@ export namespace AirWaybill {
     /**
      *   property status: active
      *
-     *   display name: 'IsMaster'
+     *   display name: 'IsMasterWaybill'
      */
-    readonly isMaster: $PropType['boolean'] | undefined;
+    readonly isMasterWaybill: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -101,15 +99,27 @@ export namespace AirWaybill {
     /**
      *   property status: active
      *
-     *   display name: 'RoutingStatus'
+     *   display name: 'IssuingCarrierCode'
      */
-    readonly routingStatus: $PropType['string'] | undefined;
+    readonly issuingCarrierCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalChargesYen'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalChargesYen: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalChargedWeightKg'
+     */
+    readonly totalChargedWeightKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -143,16 +153,16 @@ export interface AirWaybill extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AirWaybill';
-  primaryKeyApiName: 'awbNumber';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AirWaybill.ObjectSet;
     props: AirWaybill.Props;
     linksType: AirWaybill.Links;
     strictProps: AirWaybill.StrictProps;
-    requiredProps: 'awbNumber';
+    requiredProps: 'entityId';
     apiName: 'AirWaybill';
-    description: 'An AWB document issued for a cargo shipment, serving as the contract of carriage and tracking reference.';
+    description: 'An air waybill (AWB) document that serves as the contract of carriage and receipt for an air cargo shipment.';
     displayName: 'Air Waybill';
     icon: {
       type: 'blueprint';
@@ -161,20 +171,18 @@ export interface AirWaybill extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      acceptances: $ObjectMetadata.Link<CargoAcceptance, true>;
-      booking: $ObjectMetadata.Link<CargoBooking, false>;
-      securityReports: $ObjectMetadata.Link<SecurityReport, true>;
+      bookings: $ObjectMetadata.Link<CargoBooking, false>;
       trackingEvents: $ObjectMetadata.Link<ShipmentTracking, true>;
       uldAllocations: $ObjectMetadata.Link<UldAllocation, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'awbNumber';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -182,19 +190,13 @@ export interface AirWaybill extends $ObjectTypeDefinition {
        *
        *   display name: 'AwbNumber'
        */
-      awbNumber: $PropertyDef<'string', 'non-nullable', 'single'>;
+      awbNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CarrierCode'
-       */
-      carrierCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,6 +212,12 @@ export interface AirWaybill extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -222,9 +230,9 @@ export interface AirWaybill extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMaster'
+       *   display name: 'IsMasterWaybill'
        */
-      isMaster: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isMasterWaybill: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,15 +242,27 @@ export interface AirWaybill extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RoutingStatus'
+       *   display name: 'IssuingCarrierCode'
        */
-      routingStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      issuingCarrierCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalChargesYen'
+       *   display name: 'OntologyVerificationState'
        */
-      totalChargesYen: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalChargedWeightKg'
+       */
+      totalChargedWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -258,7 +278,7 @@ export interface AirWaybill extends $ObjectTypeDefinition {
     };
     rid: 'ri.AirWaybill';
     status: 'ACTIVE';
-    titleProperty: 'awbNumber';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -268,7 +288,7 @@ export const AirWaybill = {
   type: 'object',
   apiName: 'AirWaybill',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'awbNumber',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AirWaybill',

@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace fileSecurityReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    awbNumber: {
-      displayName: 'AwbNumber';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,11 +29,23 @@ export namespace fileSecurityReport {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    filingTimestamp: {
+      displayName: 'FilingTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -41,41 +53,41 @@ export namespace fileSecurityReport {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    isRestrictedItemsDetected: {
+      displayName: 'IsRestrictedItemsDetected';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    relatedAwbNumbers: {
-      displayName: 'RelatedAwbNumbers';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    reportId: {
-      displayName: 'ReportId';
+    reportReference: {
+      displayName: 'ReportReference';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reportType: {
-      displayName: 'ReportType';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    submissionTimestamp: {
-      displayName: 'SubmissionTimestamp';
+    reviewerId: {
+      displayName: 'ReviewerId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    submittingEntity: {
-      displayName: 'SubmittingEntity';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    riskAssessmentScore: {
+      displayName: 'RiskAssessmentScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace fileSecurityReport {
   };
 
   /**
-   * Submits a regulatory security report (RAC, HAZMAT, or LPM) linked to one or more AWB numbers.
+   * Files a security report for a cargo booking, including risk assessment and restricted items screening results.
    */
   export interface Params {
-    readonly awbNumber?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly filingTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRestrictedItemsDetected?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly relatedAwbNumbers?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportId: ActionParam.PrimitiveType<'string'>;
+    readonly reportReference: ActionParam.PrimitiveType<'string'>;
 
-    readonly reportType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submissionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly reviewerId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submittingEntity: ActionParam.PrimitiveType<'string'>;
+    readonly riskAssessmentScore: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace fileSecurityReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a regulatory security report (RAC, HAZMAT, or LPM) linked to one or more AWB numbers.
+     * Files a security report for a cargo booking, including risk assessment and restricted items screening results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fileSecurityReport.Params,
@@ -140,30 +156,32 @@ export namespace fileSecurityReport {
 }
 
 /**
- * Submits a regulatory security report (RAC, HAZMAT, or LPM) linked to one or more AWB numbers.
+ * Files a security report for a cargo booking, including risk assessment and restricted items screening results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [awbNumber]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} filingTimestamp
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} [relatedAwbNumbers]
- * @param {ActionParam.PrimitiveType<"string">} reportId
- * @param {ActionParam.PrimitiveType<"string">} reportType
- * @param {ActionParam.PrimitiveType<"timestamp">} submissionTimestamp
- * @param {ActionParam.PrimitiveType<"string">} submittingEntity
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRestrictedItemsDetected]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reportReference
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [reviewerId]
+ * @param {ActionParam.PrimitiveType<"double">} riskAssessmentScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fileSecurityReport extends ActionDefinition<fileSecurityReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fileSecurityReport';
-    description: 'Submits a regulatory security report (RAC, HAZMAT, or LPM) linked to one or more AWB numbers.';
+    description: 'Files a security report for a cargo booking, including risk assessment and restricted items screening results.';
     displayName: 'File Security Report';
     modifiedEntities: {
       SecurityReport: {

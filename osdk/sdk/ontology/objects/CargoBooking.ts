@@ -2,6 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AirWaybill } from './AirWaybill.js';
+import type { SecurityReport } from './SecurityReport.js';
+import type { CargoAcceptance } from './CargoAcceptance.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,21 +21,28 @@ import type {
 
 export namespace CargoBooking {
   export type PropertyKeys =
-    | 'bookingId'
+    | 'bookingReference'
+    | 'canonicalTargetId'
+    | 'cargoDescription'
     | 'consigneeName'
     | 'createdAt'
-    | 'destinationAirportCode'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'grossWeightKg'
-    | 'originAirportCode'
+    | 'ontologyVerificationState'
     | 'pieceCount'
+    | 'repositoryAnchorId'
     | 'shipperName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly acceptances: CargoAcceptance.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly securityReports: SecurityReport.ObjectSet;
     readonly waybills: AirWaybill.ObjectSet;
   }
 
@@ -39,9 +50,21 @@ export namespace CargoBooking {
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'BookingReference'
      */
-    readonly bookingId: $PropType['string'];
+    readonly bookingReference: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CargoDescription'
+     */
+    readonly cargoDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +80,15 @@ export namespace CargoBooking {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationAirportCode'
-     */
-    readonly destinationAirportCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,15 +110,21 @@ export namespace CargoBooking {
     /**
      *   property status: active
      *
-     *   display name: 'OriginAirportCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originAirportCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PieceCount'
      */
     readonly pieceCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +164,16 @@ export interface CargoBooking extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CargoBooking';
-  primaryKeyApiName: 'bookingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CargoBooking.ObjectSet;
     props: CargoBooking.Props;
     linksType: CargoBooking.Links;
     strictProps: CargoBooking.StrictProps;
-    requiredProps: 'bookingId';
+    requiredProps: 'entityId';
     apiName: 'CargoBooking';
-    description: 'A reservation of air freight capacity for a shipment, created via the createCargoBooking capability.';
+    description: 'A booking record for air cargo transport, capturing shipper and consignee details, cargo description, and scheduled flight.';
     displayName: 'Cargo Booking';
     icon: {
       type: 'blueprint';
@@ -153,24 +182,40 @@ export interface CargoBooking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      acceptances: $ObjectMetadata.Link<CargoAcceptance, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      securityReports: $ObjectMetadata.Link<SecurityReport, true>;
       waybills: $ObjectMetadata.Link<AirWaybill, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bookingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'BookingReference'
        */
-      bookingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      bookingReference: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CargoDescription'
+       */
+      cargoDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +231,15 @@ export interface CargoBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationAirportCode'
-       */
-      destinationAirportCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +261,21 @@ export interface CargoBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginAirportCode'
+       *   display name: 'OntologyVerificationState'
        */
-      originAirportCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PieceCount'
        */
       pieceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +297,7 @@ export interface CargoBooking extends $ObjectTypeDefinition {
     };
     rid: 'ri.CargoBooking';
     status: 'ACTIVE';
-    titleProperty: 'bookingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +307,7 @@ export const CargoBooking = {
   type: 'object',
   apiName: 'CargoBooking',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bookingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CargoBooking',

@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createCargoBooking {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bookingId: {
-      displayName: 'BookingId';
+    bookingReference: {
+      displayName: 'BookingReference';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cargoDescription: {
+      displayName: 'CargoDescription';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     consigneeName: {
@@ -29,17 +41,17 @@ export namespace createCargoBooking {
       nullable: false;
       type: 'timestamp';
     };
-    destinationAirportCode: {
-      displayName: 'DestinationAirportCode';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,10 +71,10 @@ export namespace createCargoBooking {
       nullable: true;
       type: 'double';
     };
-    originAirportCode: {
-      displayName: 'OriginAirportCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     pieceCount: {
@@ -70,6 +82,12 @@ export namespace createCargoBooking {
       multiplicity: false;
       nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     shipperName: {
       displayName: 'ShipperName';
@@ -92,18 +110,22 @@ export namespace createCargoBooking {
   };
 
   /**
-   * Creates a new cargo booking record with origin/destination airports, weight, and piece count. Mirrors the createCargoBooking capability exposed in APP_CAPABILITIES.
+   * Creates a new cargo booking record with shipper, consignee, and cargo details.
    */
   export interface Params {
-    readonly bookingId: ActionParam.PrimitiveType<'string'>;
+    readonly bookingReference: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cargoDescription?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly consigneeName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly destinationAirportCode?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -111,9 +133,11 @@ export namespace createCargoBooking {
 
     readonly grossWeightKg?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly originAirportCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pieceCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly shipperName: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace createCargoBooking {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new cargo booking record with origin/destination airports, weight, and piece count. Mirrors the createCargoBooking capability exposed in APP_CAPABILITIES.
+     * Creates a new cargo booking record with shipper, consignee, and cargo details.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createCargoBooking.Params,
@@ -140,22 +164,25 @@ export namespace createCargoBooking {
 }
 
 /**
- * Creates a new cargo booking record with origin/destination airports, weight, and piece count. Mirrors the createCargoBooking capability exposed in APP_CAPABILITIES.
+ * Creates a new cargo booking record with shipper, consignee, and cargo details.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bookingId
+ * @param {ActionParam.PrimitiveType<"string">} bookingReference
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [cargoDescription]
  * @param {ActionParam.PrimitiveType<"string">} consigneeName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [destinationAirportCode]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} [grossWeightKg]
- * @param {ActionParam.PrimitiveType<"string">} originAirportCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} [pieceCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} shipperName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace createCargoBooking {
 export interface createCargoBooking extends ActionDefinition<createCargoBooking.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createCargoBooking';
-    description: 'Creates a new cargo booking record with origin/destination airports, weight, and piece count. Mirrors the createCargoBooking capability exposed in APP_CAPABILITIES.';
+    description: 'Creates a new cargo booking record with shipper, consignee, and cargo details.';
     displayName: 'Create Cargo Booking';
     modifiedEntities: {
       CargoBooking: {

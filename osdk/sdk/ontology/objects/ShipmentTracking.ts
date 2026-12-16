@@ -17,16 +17,19 @@ import type {
 
 export namespace ShipmentTracking {
   export type PropertyKeys =
-    | 'awbNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'eventCode'
-    | 'eventLocation'
     | 'eventTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isException'
-    | 'trackingEventId'
+    | 'isMilestone'
+    | 'locationCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusMessage'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +41,9 @@ export namespace ShipmentTracking {
     /**
      *   property status: active
      *
-     *   display name: 'AwbNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly awbNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +59,15 @@ export namespace ShipmentTracking {
     /**
      *   property status: active
      *
-     *   display name: 'EventCode'
+     *   display name: 'EntityId'
      */
-    readonly eventCode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EventLocation'
+     *   display name: 'EventCode'
      */
-    readonly eventLocation: $PropType['string'] | undefined;
+    readonly eventCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +89,33 @@ export namespace ShipmentTracking {
     /**
      *   property status: active
      *
-     *   display name: 'IsException'
+     *   display name: 'IsMilestone'
      */
-    readonly isException: $PropType['boolean'] | undefined;
+    readonly isMilestone: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrackingEventId'
+     *   display name: 'LocationCode'
      */
-    readonly trackingEventId: $PropType['string'];
+    readonly locationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusMessage'
+     */
+    readonly statusMessage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface ShipmentTracking extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShipmentTracking';
-  primaryKeyApiName: 'trackingEventId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShipmentTracking.ObjectSet;
     props: ShipmentTracking.Props;
     linksType: ShipmentTracking.Links;
     strictProps: ShipmentTracking.StrictProps;
-    requiredProps: 'trackingEventId';
+    requiredProps: 'entityId';
     apiName: 'ShipmentTracking';
-    description: 'A tracking event record for a cargo shipment, updated as the shipment progresses through the network.';
+    description: 'A tracking event record capturing the status and location of a cargo shipment at a given point in its journey.';
     displayName: 'Shipment Tracking';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,24 @@ export interface ShipmentTracking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       waybill: $ObjectMetadata.Link<AirWaybill, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'trackingEventId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AwbNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      awbNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +200,15 @@ export interface ShipmentTracking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventCode'
+       *   display name: 'EntityId'
        */
-      eventCode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EventLocation'
+       *   display name: 'EventCode'
        */
-      eventLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      eventCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +230,33 @@ export interface ShipmentTracking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsException'
+       *   display name: 'IsMilestone'
        */
-      isException: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isMilestone: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackingEventId'
+       *   display name: 'LocationCode'
        */
-      trackingEventId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      locationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusMessage'
+       */
+      statusMessage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface ShipmentTracking extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShipmentTracking';
     status: 'ACTIVE';
-    titleProperty: 'trackingEventId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const ShipmentTracking = {
   type: 'object',
   apiName: 'ShipmentTracking',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'trackingEventId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShipmentTracking',

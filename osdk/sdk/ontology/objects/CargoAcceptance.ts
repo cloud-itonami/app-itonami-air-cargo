@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AirWaybill } from './AirWaybill.js';
+import type { CargoBooking } from './CargoBooking.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +17,33 @@ import type {
 
 export namespace CargoAcceptance {
   export type PropertyKeys =
-    | 'acceptanceId'
+    | 'acceptanceReference'
     | 'acceptanceTimestamp'
-    | 'awbNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'facilityCode'
     | 'governanceStatus'
-    | 'hasDiscrepancy'
+    | 'isDiscrepancyFlagged'
+    | 'ontologyVerificationState'
     | 'pieceCountVerified'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'weightVerifiedKg';
 
   export interface Links {
-    readonly waybill: $SingleLinkAccessor<AirWaybill>;
+    readonly bookings: $SingleLinkAccessor<CargoBooking>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptanceId'
+     *   display name: 'AcceptanceReference'
      */
-    readonly acceptanceId: $PropType['string'];
+    readonly acceptanceReference: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +53,9 @@ export namespace CargoAcceptance {
     /**
      *   property status: active
      *
-     *   display name: 'AwbNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly awbNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +71,15 @@ export namespace CargoAcceptance {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FacilityCode'
+     *   display name: 'ExecutionMode'
      */
-    readonly facilityCode: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +89,27 @@ export namespace CargoAcceptance {
     /**
      *   property status: active
      *
-     *   display name: 'HasDiscrepancy'
+     *   display name: 'IsDiscrepancyFlagged'
      */
-    readonly hasDiscrepancy: $PropType['boolean'] | undefined;
+    readonly isDiscrepancyFlagged: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PieceCountVerified'
      */
     readonly pieceCountVerified: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface CargoAcceptance extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CargoAcceptance';
-  primaryKeyApiName: 'acceptanceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CargoAcceptance.ObjectSet;
     props: CargoAcceptance.Props;
     linksType: CargoAcceptance.Links;
     strictProps: CargoAcceptance.StrictProps;
-    requiredProps: 'acceptanceId';
+    requiredProps: 'entityId';
     apiName: 'CargoAcceptance';
-    description: 'An acceptance record confirming that cargo has been physically received and checked in at the airport facility.';
+    description: 'An acceptance record confirming that cargo has been received and checked in at the carrier facility.';
     displayName: 'Cargo Acceptance';
     icon: {
       type: 'blueprint';
@@ -153,24 +167,24 @@ export interface CargoAcceptance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      waybill: $ObjectMetadata.Link<AirWaybill, false>;
+      bookings: $ObjectMetadata.Link<CargoBooking, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'acceptanceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptanceId'
+       *   display name: 'AcceptanceReference'
        */
-      acceptanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      acceptanceReference: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +194,9 @@ export interface CargoAcceptance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AwbNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      awbNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +212,15 @@ export interface CargoAcceptance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FacilityCode'
+       *   display name: 'ExecutionMode'
        */
-      facilityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +230,27 @@ export interface CargoAcceptance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasDiscrepancy'
+       *   display name: 'IsDiscrepancyFlagged'
        */
-      hasDiscrepancy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDiscrepancyFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PieceCountVerified'
        */
       pieceCountVerified: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface CargoAcceptance extends $ObjectTypeDefinition {
     };
     rid: 'ri.CargoAcceptance';
     status: 'ACTIVE';
-    titleProperty: 'acceptanceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const CargoAcceptance = {
   type: 'object',
   apiName: 'CargoAcceptance',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'acceptanceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CargoAcceptance',

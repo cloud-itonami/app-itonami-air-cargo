@@ -17,16 +17,10 @@ export namespace issueAirWaybill {
       nullable: false;
       type: 'string';
     };
-    bookingId: {
-      displayName: 'BookingId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    carrierCode: {
-      displayName: 'CarrierCode';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -41,6 +35,12 @@ export namespace issueAirWaybill {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,8 +53,8 @@ export namespace issueAirWaybill {
       nullable: false;
       type: 'string';
     };
-    isMaster: {
-      displayName: 'IsMaster';
+    isMasterWaybill: {
+      displayName: 'IsMasterWaybill';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -65,16 +65,28 @@ export namespace issueAirWaybill {
       nullable: false;
       type: 'timestamp';
     };
-    routingStatus: {
-      displayName: 'RoutingStatus';
+    issuingCarrierCode: {
+      displayName: 'IssuingCarrierCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    totalChargesYen: {
-      displayName: 'TotalChargesYen';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalChargedWeightKg: {
+      displayName: 'TotalChargedWeightKg';
+      multiplicity: false;
+      nullable: true;
       type: 'double';
     };
     updatedAt: {
@@ -92,30 +104,34 @@ export namespace issueAirWaybill {
   };
 
   /**
-   * Issues a new AWB for a confirmed booking, assigning a carrier code and computing total charges. Mirrors the issueAirWaybill capability.
+   * Issues a new air waybill linked to an existing cargo booking, generating the AWB number and validation digest.
    */
   export interface Params {
     readonly awbNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly bookingId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly carrierCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMaster?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isMasterWaybill?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly issueTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly routingStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly issuingCarrierCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalChargesYen: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalChargedWeightKg?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace issueAirWaybill {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a new AWB for a confirmed booking, assigning a carrier code and computing total charges. Mirrors the issueAirWaybill capability.
+     * Issues a new air waybill linked to an existing cargo booking, generating the AWB number and validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueAirWaybill.Params,
@@ -140,30 +156,32 @@ export namespace issueAirWaybill {
 }
 
 /**
- * Issues a new AWB for a confirmed booking, assigning a carrier code and computing total charges. Mirrors the issueAirWaybill capability.
+ * Issues a new air waybill linked to an existing cargo booking, generating the AWB number and validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} awbNumber
- * @param {ActionParam.PrimitiveType<"string">} [bookingId]
- * @param {ActionParam.PrimitiveType<"string">} carrierCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMaster]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isMasterWaybill]
  * @param {ActionParam.PrimitiveType<"timestamp">} issueTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [routingStatus]
- * @param {ActionParam.PrimitiveType<"double">} totalChargesYen
+ * @param {ActionParam.PrimitiveType<"string">} issuingCarrierCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [totalChargedWeightKg]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueAirWaybill extends ActionDefinition<issueAirWaybill.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueAirWaybill';
-    description: 'Issues a new AWB for a confirmed booking, assigning a carrier code and computing total charges. Mirrors the issueAirWaybill capability.';
+    description: 'Issues a new air waybill linked to an existing cargo booking, generating the AWB number and validation digest.';
     displayName: 'Issue Air Waybill';
     modifiedEntities: {
       AirWaybill: {

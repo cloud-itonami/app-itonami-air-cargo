@@ -17,18 +17,20 @@ import type {
 
 export namespace UldAllocation {
   export type PropertyKeys =
-    | 'allocationId'
+    | 'allocatedWeightKg'
     | 'allocationTimestamp'
-    | 'awbNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'flightNumber'
     | 'governanceStatus'
-    | 'loadedWeightKg'
+    | 'isContaminated'
     | 'maxPayloadKg'
-    | 'uldNumber'
-    | 'uldType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'uldId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -40,9 +42,9 @@ export namespace UldAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'AllocationId'
+     *   display name: 'AllocatedWeightKg'
      */
-    readonly allocationId: $PropType['string'];
+    readonly allocatedWeightKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +54,9 @@ export namespace UldAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'AwbNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly awbNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,6 +69,12 @@ export namespace UldAllocation {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,9 +96,9 @@ export namespace UldAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'LoadedWeightKg'
+     *   display name: 'IsContaminated'
      */
-    readonly loadedWeightKg: $PropType['double'] | undefined;
+    readonly isContaminated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -100,15 +108,21 @@ export namespace UldAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'UldNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly uldNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UldType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly uldType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UldId'
+     */
+    readonly uldId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -142,16 +156,16 @@ export interface UldAllocation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'UldAllocation';
-  primaryKeyApiName: 'allocationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: UldAllocation.ObjectSet;
     props: UldAllocation.Props;
     linksType: UldAllocation.Links;
     strictProps: UldAllocation.StrictProps;
-    requiredProps: 'allocationId';
+    requiredProps: 'entityId';
     apiName: 'UldAllocation';
-    description: 'An allocation record assigning a Unit Load Device to a flight for cargo loading.';
+    description: 'An allocation record assigning a Unit Load Device (ULD) to a specific flight for cargo consolidation.';
     displayName: 'ULD Allocation';
     icon: {
       type: 'blueprint';
@@ -160,24 +174,24 @@ export interface UldAllocation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       waybill: $ObjectMetadata.Link<AirWaybill, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'allocationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllocationId'
+       *   display name: 'AllocatedWeightKg'
        */
-      allocationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      allocatedWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +201,9 @@ export interface UldAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AwbNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      awbNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +216,12 @@ export interface UldAllocation extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,9 +243,9 @@ export interface UldAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LoadedWeightKg'
+       *   display name: 'IsContaminated'
        */
-      loadedWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      isContaminated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -235,15 +255,21 @@ export interface UldAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UldNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      uldNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UldType'
+       *   display name: 'RepositoryAnchorId'
        */
-      uldType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UldId'
+       */
+      uldId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,7 +285,7 @@ export interface UldAllocation extends $ObjectTypeDefinition {
     };
     rid: 'ri.UldAllocation';
     status: 'ACTIVE';
-    titleProperty: 'allocationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +295,7 @@ export const UldAllocation = {
   type: 'object',
   apiName: 'UldAllocation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'allocationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.UldAllocation',

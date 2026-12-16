@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-cargo-v1",
   "ontologyApiName": "cloudItonamiAppItonamiAirCargo",
-  "ontologySha256": "1c02a3039ffed7bc2ac740e953737fc5f342e7fcac0dac8d00188a5faa217dab",
-  "ontologyMetadataSha256": "5a8de4d11e28ae517d34ed8d00cd3b281a0e2577e4858899a030e0d29e555fff",
-  "sdkTreeSha256": "0a56dc7db02f837c2b8ab296efdfd919917acfc7c57c863f97fccc2d711cf3a5",
-  "fileCount": 20,
+  "ontologySha256": "3983335530f76b36a4d8954d6240cbd63be4f1f8001b0aa8ef7b8b5fd3fc4b76",
+  "ontologyMetadataSha256": "9ebafee1531f495a6d1a466c234fb1aa8896529fc8ac98d23a22f5dc78f27bc6",
+  "sdkTreeSha256": "12a7008a02c3b9bf1a921f18ada531ebeedabef76f64d5a95e80032912786021",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "1294ba425d09cca187a8a64159af37841fc4b527edc26d5a2f00a068dc9f5b75"
+      "sha256": "2f68485f8ab024ac5a6a6e3559fc295b00a607158a591491cf61dfb6ac570ce8"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/acceptCargoShipment.ts",
-      "sha256": "b45a5e10dcbd774a3afab6445b74a2b3d662838b0e083a681215a006ea778225"
+      "sha256": "f542c0f4e6bae40d23ead2e5ff678be2f99956343090ae4c258080fc516234da"
     },
     {
       "path": "sdk/ontology/actions/allocateUldToFlight.ts",
-      "sha256": "c4be9954b7308d0343a60e0d391830b6bdc0a8b9686bc2caf94d240f5c67582c"
+      "sha256": "5dd024b7e6ad9a3b3dafa7402152bc05e0959277e15315010b6cdd609456307e"
     },
     {
       "path": "sdk/ontology/actions/createCargoBooking.ts",
-      "sha256": "7712faddc6b1cafa806f93a8f24eec0b127ea544bdf2f1f4a4e4ac53650e2bdc"
+      "sha256": "993397f5b16dc091ba4b569fe8303fca009aae3d4c5e30b531cd766a595cecf1"
     },
     {
       "path": "sdk/ontology/actions/fileSecurityReport.ts",
-      "sha256": "9752d5cc1f7241fb9d1ce2afbf0b1ffd542335cce28e8ca8ff99726f6a883cd3"
+      "sha256": "941e6e33268a89cc1617ab4975a966d0d7185cc0cbcb2211a3da885536a24ba9"
     },
     {
       "path": "sdk/ontology/actions/issueAirWaybill.ts",
-      "sha256": "28cae2524c185bb42f0518c6305ddb290ef4457c31260e87e88a3c1abc603273"
+      "sha256": "6fcdc183fa8fba62bf99045c3ab8504c57c76576ec366c02dc3beef03ace1d45"
     },
     {
       "path": "sdk/ontology/actions/recordTrackingEvent.ts",
-      "sha256": "f59ef460d98380f335f7619838e7007d23b7245491aeec169f848dc358250ac1"
+      "sha256": "c22f7dbff9ea29e30251096bd6c94199cd2be5a3319dc5eb09242316a11cc71d"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "4084fe45cfd34868d7205a3374b38c8a29a7643c13d3eb28214a6f4af5fc04eb"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "43c1b12aaf052967b5bb7bceef6771341c7fa2c4b7eadbd2dc50e2a6921ae4f0"
+      "sha256": "e62bc58e9e7250661ce8fa6c80eaed3a83ae687f9ee5c3b185ee9aef1221e06c"
     },
     {
       "path": "sdk/ontology/objects/AirWaybill.ts",
-      "sha256": "ed050763d25b74d2b4c56002e7b86fab99339d3c84af282c14bdc6ded96a8d8b"
+      "sha256": "cc5ca4d7eb55a602841d6b05d3e7cc1c7fbd28bff6515433a2f50ba5da393a15"
     },
     {
       "path": "sdk/ontology/objects/CargoAcceptance.ts",
-      "sha256": "2812f915f5245235fc90da80145a0c3017b74af53c7dc7481081c83403da9529"
+      "sha256": "9aa64269e6c599767febc452e78e34ef2444b3f8a7f69700d86b7281dabe3285"
     },
     {
       "path": "sdk/ontology/objects/CargoBooking.ts",
-      "sha256": "212a62c38ab0cb2f9b12322ff7b639ea5332b911e763955a115630a9e83f8389"
+      "sha256": "ca803a6488988e5fcf1007f5387286ce0776f23e6c5970f60fe878db7c03580f"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "3237a3a2a9c05a04c56f16a44ab5c09d05d30fe376d314b01d008ac8212dc697"
     },
     {
       "path": "sdk/ontology/objects/SecurityReport.ts",
-      "sha256": "8a0dab4218fdbc15425168cd25fa3e4809b0b27ea36ccf9d8e73a08508f0f5d3"
+      "sha256": "bffda4209975099000e92f3a31587666c3f8f78dd4a48913778da108b8151b3e"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "2a557a198ae003af34256548dd37de1cb3c3b2b2a7a684205c8ea1eb5137247a"
     },
     {
       "path": "sdk/ontology/objects/ShipmentTracking.ts",
-      "sha256": "a1c0086374bdf08ad06abea38c73ec6cf054ba0c5cfa50f5ec5d3ef3646534bb"
+      "sha256": "fc005847ed4dddd55b33278870269b24fc063ca2b57e7ce4764d9f2d09cac98e"
     },
     {
       "path": "sdk/ontology/objects/UldAllocation.ts",
-      "sha256": "9027b17b7be859940e50d0c018de4542b9565be6f2ff27d3cb6f068bf77d76c0"
+      "sha256": "62fadca4cfc6b9515c762c1a00fa444740b603799bb71c69824596f0d0038f4d"
     },
     {
       "path": "sdk/ontology/queries.ts",
